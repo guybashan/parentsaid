@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parents Aid — You hold the phone. They grow.</title>
+<meta name="description" content="Parent-held routines, habit punch cards, learning quests, and rewards. Private. Free. No ads.">
+<meta property="og:title" content="Parents Aid">
+<meta property="og:description" content="You hold the phone. They grow. Routines, habits, learning & rewards for families.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #00B9F2;
+    --primary-dark: #0095C8;
+    --primary-light: #7DD9F7;
+    --text: #1A3A4A;
+    --text-muted: #5A7A8A;
+    --surface: #F4FBFF;
+    --success: #43A047;
+    --warm: #FFF3E0;
+    --radius: 20px;
+    --max: 1080px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--text);
+    background: var(--surface);
+    line-height: 1.55;
+  }
+
+  a { color: var(--primary-dark); }
+
+  /* —— Hero: one composition, brand first, full-bleed —— */
+  .hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    align-items: end;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 90% 70% at 70% 20%, rgba(125, 217, 247, 0.55), transparent 55%),
+      radial-gradient(ellipse 60% 50% at 15% 80%, rgba(255, 243, 224, 0.9), transparent 50%),
+      linear-gradient(165deg, #7DD9F7 0%, #00B9F2 38%, #0095C8 100%);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: min(100%, var(--max));
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 4vw, 2.5rem) clamp(3rem, 8vw, 5rem);
+    animation: rise 0.9s ease-out both;
+  }
+
+  .brand {
+    font-size: clamp(2.75rem, 9vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-shadow: 0 8px 40px rgba(0, 80, 120, 0.25);
+    line-height: 1.05;
+    margin-bottom: 0.85rem;
+  }
+
+  .headline {
+    font-size: clamp(1.35rem, 3.5vw, 2rem);
+    font-weight: 700;
+    color: #fff;
+    max-width: 18ch;
+    margin-bottom: 0.75rem;
+  }
+
+  .support {
+    font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 36ch;
+    margin-bottom: 1.75rem;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 0.9rem 1.5rem;
+    border-radius: 999px;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-primary {
+    background: #fff;
+    color: var(--primary-dark);
+    box-shadow: 0 12px 32px rgba(0, 60, 100, 0.22);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.65);
+  }
+
+  .hero-visual {
+    position: absolute;
+    right: clamp(-40px, 5vw, 80px);
+    top: 12%;
+    width: min(42vw, 420px);
+    aspect-ratio: 1;
+    border-radius: 28%;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    display: grid;
+    place-items: center;
+    animation: float 5.5s ease-in-out infinite;
+    box-shadow: 0 30px 80px rgba(0, 60, 100, 0.28);
+  }
+
+  .hero-visual img {
+    width: 72%;
+    height: auto;
+    border-radius: 24%;
+  }
+
+  @media (max-width: 720px) {
+    .hero-visual {
+      position: relative;
+      right: auto;
+      top: auto;
+      width: min(56vw, 220px);
+      margin: 0 auto 1.5rem;
+      animation-delay: 0.2s;
+    }
+    .hero { align-items: center; }
+    .hero-inner { text-align: center; padding-top: 2rem; }
+    .headline, .support { max-width: none; margin-left: auto; margin-right: auto; }
+    .cta-row { justify-content: center; }
+  }
+
+  /* —— Sections: one job each —— */
+  section {
+    width: min(100%, var(--max));
+    margin: 0 auto;
+    padding: clamp(3.5rem, 8vw, 5.5rem) clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .section-label {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.65rem;
+    max-width: 22ch;
+  }
+
+  .lede {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 42ch;
+    margin-bottom: 2rem;
+  }
+
+  .features {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 720px) {
+    .features { grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; }
+  }
+
+  .feature h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+  }
+
+  .feature p { color: var(--text-muted); }
+
+  .band {
+    background: linear-gradient(120deg, var(--warm), var(--surface) 45%, #E3F7FD);
+    border-block: 1px solid rgba(0, 149, 200, 0.12);
+  }
+
+  .band section { padding-block: clamp(3rem, 6vw, 4rem); }
+
+  .band p {
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    font-weight: 700;
+    max-width: 28ch;
+    line-height: 1.35;
+  }
+
+  .privacy-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .privacy-grid span::before {
+    content: "✓ ";
+    color: var(--success);
+  }
+
+  footer {
+    padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem) 3rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  footer a { font-weight: 700; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-visual" aria-hidden="true">
+      <img src="icon.png" alt="" width="320" height="320">
+    </div>
+    <div class="hero-inner">
+      <p class="brand">Parents Aid</p>
+      <h1 class="headline">You hold the phone. They grow.</h1>
+      <p class="support">Routines, habit punch cards, learning quests, and rewards — built for parents co-piloting with kids.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="store-cta" href="#get-app">Get on Google Play</a>
+        <a class="btn btn-ghost" href="https://guybashan.github.io/privacy-policy/parentsaid/">Privacy</a>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="how-title">
+    <p class="section-label">How it works</p>
+    <h2 id="how-title">Guide together. Celebrate often.</h2>
+    <p class="lede">You stay in the driver’s seat. The app keeps the next step clear and the wins visible.</p>
+    <div class="features">
+      <article class="feature">
+        <h3>Morning & evening routines</h3>
+        <p>Build streaks on a simple 7-day chart you fill in side by side.</p>
+      </article>
+      <article class="feature">
+        <h3>Habit punch cards</h3>
+        <p>Complete a goal, unlock real-world coupons — then scratch and redeem together.</p>
+      </article>
+      <article class="feature">
+        <h3>Learning Quests</h3>
+        <p>You read aloud, they answer, you reward progress. Short and parent-led.</p>
+      </article>
+      <article class="feature">
+        <h3>Growth Journey</h3>
+        <p>A parent dashboard with week stats, coach tips, and multi-child profiles.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="band">
+    <section>
+      <p>Less nagging. More teamwork. Private by design.</p>
+    </section>
+  </div>
+
+  <section aria-labelledby="private-title">
+    <p class="section-label">Privacy</p>
+    <h2 id="private-title">On your device. Not on our servers.</h2>
+    <p class="lede">No account. No ads. No cloud profile of your child.</p>
+    <div class="privacy-grid">
+      <span>Local-only data</span>
+      <span>Hebrew &amp; English</span>
+      <span>Free in v1</span>
+      <span>Parent-held by design</span>
+    </div>
+  </section>
+
+  <section id="get-app" aria-labelledby="get-title">
+    <p class="section-label">Get the app</p>
+    <h2 id="get-title">Ready for everyday growth?</h2>
+    <p class="lede">Parents Aid is free on Google Play. iOS coming later.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.parentsaid">Open Google Play</a>
+    </div>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="https://guybashan.github.io/privacy-policy/parentsaid/">Privacy policy</a>
+      <a href="mailto:guy.bashan@gmail.com">Contact</a>
+    </nav>
+    <p>© 2026 Parents Aid · Parent-held, kid-powered growth</p>
+  </footer>
+</body>
+</html>
